@@ -27,7 +27,10 @@ LOG_DIR_TASKS = Path("logs/task_insts")
 LOG_TEST_OUTPUT_PRE_GOLD = "test_output_pre_gold.txt"
 MAX_INPUT_TOKENS = 128000
 ORG_NAME_DH = "swebench"
-ORG_NAME_GH = "swesmith"
+ORG_NAME_GH = "jieun37460"
+# True if ORG_NAME_GH is a personal GitHub account rather than an organization.
+# Mirror repos are then created with the personal-account API instead of create_in_org.
+ORG_NAME_GH_IS_USER = True
 PREFIX_BUG = "bug"
 PREFIX_METADATA = "metadata"
 REF_SUFFIX = ".ref"

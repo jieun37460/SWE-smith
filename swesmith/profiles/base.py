@@ -39,6 +39,7 @@ from swesmith.constants import (
     LOG_DIR_ENV,
     ORG_NAME_DH,
     ORG_NAME_GH,
+    ORG_NAME_GH_IS_USER,
     INSTANCE_REF,
     CodeEntity,
 )
@@ -344,9 +345,16 @@ class RepoProfile(ABC, metaclass=SingletonMeta):
         if self.repo_name in os.listdir():
             shutil.rmtree(self.repo_name)
         source_repo = self.api.repos.get(self.owner, self.repo)
-        self.api.repos.create_in_org(
-            self.org_gh, self.repo_name, private=source_repo.private
-        )
+        if ORG_NAME_GH_IS_USER:
+            # create_in_org only works for organizations; a personal account
+            # needs the authenticated-user endpoint (owner = token's account).
+            self.api.repos.create_for_authenticated_user(
+                name=self.repo_name, private=source_repo.private
+            )
+        else:
+            self.api.repos.create_in_org(
+                self.org_gh, self.repo_name, private=source_repo.private
+            )
 
         # Clone the source repository (READ operation)
         self._configure_ssh_env()

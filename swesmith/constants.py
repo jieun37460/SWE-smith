@@ -31,6 +31,9 @@ ORG_NAME_GH = "jieun37460"
 # True if ORG_NAME_GH is a personal GitHub account rather than an organization.
 # Mirror repos are then created with the personal-account API instead of create_in_org.
 ORG_NAME_GH_IS_USER = True
+# Org used by the published SWE-smith dataset ("repo": "swesmith/<repo_name>").
+# Profiles stay resolvable under this name even when ORG_NAME_GH is changed.
+ORG_NAME_GH_UPSTREAM = "swesmith"
 PREFIX_BUG = "bug"
 PREFIX_METADATA = "metadata"
 REF_SUFFIX = ".ref"

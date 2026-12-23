@@ -40,6 +40,7 @@ from swesmith.constants import (
     ORG_NAME_DH,
     ORG_NAME_GH,
     ORG_NAME_GH_IS_USER,
+    ORG_NAME_GH_UPSTREAM,
     INSTANCE_REF,
     CodeEntity,
 )
@@ -708,6 +709,8 @@ class Registry(UserDict):
         p = profile_class()
         self.data[p.repo_name] = profile_class
         self.data[p.mirror_name] = profile_class
+        # Keep instances from the published dataset ("swesmith/<repo_name>") resolvable
+        self.data[f"{ORG_NAME_GH_UPSTREAM}/{p.repo_name}"] = profile_class
 
     def get(self, key: str) -> RepoProfile:
         """Get a profile class by mirror name or repo name."""

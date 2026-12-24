@@ -8,7 +8,7 @@ that can be run with SWE-agent. Each instances is of the form:
     "patch":
     "test_patch":
     "problem_statement":
-    "PASS_TO_FAIL":
+    "FAIL_TO_PASS":
     "PASS_TO_PASS":
     "version":
 }
@@ -325,12 +325,14 @@ def process_instance(
 
     with open(path_results) as f:
         results = json.load(f)
-    if PASS_TO_FAIL not in results or PASS_TO_PASS not in results:
+    # Local validation (harness/valid.py) grades the bug run as "pre" and the
+    # reference run as "post", so tests broken by the bug are under FAIL_TO_PASS.
+    if FAIL_TO_PASS not in results or PASS_TO_PASS not in results:
         if verbose:
             print(f"[SKIP] {subfolder}: No validatable bugs")
         return [], set(), {"new_tasks": 0, "skipped": 1}
 
-    n_f2p = len(results[PASS_TO_FAIL])
+    n_f2p = len(results[FAIL_TO_PASS])
     n_p2p = len(results[PASS_TO_PASS])
     pr_exception = ".pr_" in subfolder and n_p2p == 0 and n_f2p > 0
     if not pr_exception and (KEY_TIMED_OUT in results or n_f2p == 0 or n_p2p == 0):
@@ -343,9 +345,7 @@ def process_instance(
     task_instance = {
         KEY_INSTANCE_ID: subfolder,
         KEY_PATCH: patch_content,
-        FAIL_TO_PASS: results[
-            PASS_TO_FAIL
-        ],  # Flip PASS_TO_FAIL to FAIL_TO_PASS following SWE-bench naming convention
+        FAIL_TO_PASS: results[FAIL_TO_PASS],
         PASS_TO_PASS: results[PASS_TO_PASS],
     }
     rp = registry.get_from_inst(task_instance)

@@ -428,6 +428,15 @@ def process_instance(
                     stdout=subprocess.DEVNULL if not debug_subprocess else None,
                     stderr=subprocess.DEVNULL if not debug_subprocess else None,
                 )
+                # Writes always use SSH, as in RepoProfile.clone()
+                subprocess.run(
+                    f"git remote set-url --push origin {rp._mirror_ssh_url}",
+                    cwd=repo_path,
+                    check=True,
+                    shell=True,
+                    stdout=subprocess.DEVNULL if not debug_subprocess else None,
+                    stderr=subprocess.DEVNULL if not debug_subprocess else None,
+                )
             else:
                 _, cloned = rp.clone(dest=repo_path)
                 created_repos.add(rp.repo_name)
